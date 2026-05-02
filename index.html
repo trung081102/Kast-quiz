@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAST Quiz – Find Your Financial Persona</title>
+  <meta name="description" content="Discover your financial personality with KAST. Answer 8 questions and find out which KAST product suite is perfect for you." />
+  <link rel="icon" href="KAST-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LANDING PAGE -->
+  <div id="landing" class="screen active">
+    <div class="landing-bg"></div>
+    <div class="particles" id="particles"></div>
+    <div class="landing-content">
+      <div class="kast-logo-wrap">
+        <img src="KAST-logo-white-transparent.png" alt="KAST Logo" class="kast-logo" />
+      </div>
+      <div class="landing-card">
+        <div class="landing-tag">KAST FINANCIAL PERSONA</div>
+        <h1 class="landing-title">What Kind of<br /><span class="gradient-text">Money Mover</span><br />Are You?</h1>
+        <p class="landing-subtitle">8 questions. 30 seconds. Discover which KAST product was built for your lifestyle.</p>
+        <div class="landing-stats">
+          <div class="stat"><span class="stat-num">170+</span><span class="stat-label">Countries</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">150M</span><span class="stat-label">Merchants</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">10%</span><span class="stat-label">APY Earn</span></div>
+        </div>
+        <button id="start-btn" class="btn-primary" onclick="startQuiz()">
+          <span>Start the Quiz</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="card-preview">
+        <img src="Pengu-Gold-Card.png" alt="KAST Card" class="floating-card card-1" />
+        <img src="Pengu-White-Card.png" alt="KAST Card" class="floating-card card-2" />
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz" class="screen">
+    <div class="quiz-bg" id="quiz-bg"></div>
+    <div class="quiz-header">
+      <img src="KAST-logo-white-transparent.png" alt="KAST" class="quiz-logo" />
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-text"><span id="q-current">1</span> / <span id="q-total">8</span></div>
+      </div>
+    </div>
+
+    <div class="quiz-body">
+      <div class="question-card" id="question-card">
+        <div class="question-meta" id="question-meta"></div>
+        <h2 class="question-text" id="question-text"></h2>
+        <div class="options-grid" id="options-grid"></div>
+      </div>
+    </div>
+
+    <div class="quiz-footer">
+      <button id="next-btn" class="btn-next" onclick="nextQuestion()" disabled>
+        <span id="next-label">Next Question</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="result" class="screen">
+    <div class="result-bg" id="result-bg"></div>
+    <div class="result-container">
+      <div class="result-card" id="result-card">
+        <div class="result-top">
+          <img src="KAST-logo-white-transparent.png" alt="KAST" class="result-logo" />
+          <div class="result-badge" id="result-badge">YOUR TYPE</div>
+        </div>
+        <div class="result-persona-img" id="result-persona-img"></div>
+        <div class="result-persona-title" id="result-persona-title"></div>
+        <p class="result-persona-desc" id="result-persona-desc"></p>
+        <div class="result-products">
+          <div class="result-products-label">YOUR KAST MATCH</div>
+          <div class="result-products-list" id="result-products-list"></div>
+        </div>
+        <div class="result-cta-wrap">
+          <a href="https://go.kast.xyz/VqVO/7yofiklz" target="_blank" class="btn-primary result-cta">
+            <span>Get KAST Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </a>
+          <button class="btn-secondary" onclick="restartQuiz()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Retake Quiz
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="result-particles" id="result-particles"></div>
+  </div>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
